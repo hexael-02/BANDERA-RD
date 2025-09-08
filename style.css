@@ -1,0 +1,146 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 30px;
+    color: #002D62; /* Azul marino */
+}
+
+.flag-container {
+    position: relative;
+    width: 600px; /* Ancho de la bandera */
+    height: 400px; /* Alto de la bandera */
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background-image: url('dominican_flag.png'); /* Usa la imagen de la bandera completa como fondo */
+    background-size: cover;
+    background-position: center;
+}
+
+.flag {
+    width: 100%;
+    height: 100%;
+    position: relative; /* Necesario para posicionar los cuadrantes y el escudo */
+}
+
+.quadrant {
+    position: absolute;
+    width: calc(50% - 10px); /* Ancho de los cuadrantes, restando la mitad del ancho de la cruz */
+    height: calc(50% - 10px); /* Alto de los cuadrantes, restando la mitad del alto de la cruz */
+    opacity: 0; /* Invisibles por defecto */
+    cursor: help;
+    transition: opacity 0.3s ease;
+}
+
+/* Posicionamiento de los cuadrantes */
+.top-left { top: 0; left: 0; }
+.top-right { top: 0; right: 0; }
+.bottom-left { bottom: 0; left: 0; }
+.bottom-right { bottom: 0; right: 0; }
+
+.cross {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px; /* Ancho de la cruz */
+    height: 100%; /* La cruz se extiende por toda la altura */
+    background-color: transparent; /* Invisible, solo para detectar hover */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Asegura que el texto no se salga del área */
+    cursor: help;
+}
+
+.cross::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 20px; /* Alto del brazo horizontal de la cruz */
+    background-color: transparent; /* Invisible, solo para detectar hover */
+}
+
+.cross .independence-names {
+    color: white; /* Color del texto */
+    font-size: 0.8em;
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo semi-transparente para la legibilidad */
+    border-radius: 5px;
+    max-width: 80%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cross:hover .independence-names {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.coat-of-arms-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px; /* Ajusta el tamaño del escudo según sea necesario */
+    height: 150px; /* Ajusta el tamaño del escudo según sea necesario */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coat-of-arms {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none; /* Permite que los eventos de hover pasen a los overlays */
+}
+
+.coat-overlay {
+    position: absolute;
+    background-color: rgba(255, 255, 0, 0); /* Invisible, solo para detectar hover */
+    cursor: help;
+    transition: background-color 0.3s ease;
+}
+
+/* Posicionamiento de los overlays del escudo */
+.dios { top: 0%; left: 30%; width: 40%; height: 15%; } /* Aproximado, ajustar con precisión */
+.patria { top: 0%; left: 0%; width: 30%; height: 15%; } /* Aproximado, ajustar con precisión */
+.libertad { top: 0%; right: 0%; width: 30%; height: 15%; } /* Aproximado, ajustar con precisión */
+.biblia { top: 35%; left: 35%; width: 30%; height: 30%; } /* Aproximado, ajustar con precisión */
+
+
+.info-box {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #002D62; /* Azul oscuro */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    max-width: 80%;
+    text-align: center;
+    z-index: 1000;
+}
+
+.info-box.visible {
+    opacity: 1;
+    visibility: visible;
+}
